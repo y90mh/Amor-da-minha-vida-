@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff1f3" />
+  <meta name="description" content="Um cantinho feito com carinho para uma pessoa muito especial." />
+  <title>Para você, meu amor ♡</title>
+  <style>
+    :root {
+      --rose: #d97891;
+      --rose-dark: #a94f6b;
+      --pink: #f8dce3;
+      --cream: #fffaf6;
+      --ink: #684b55;
+      --muted: #9b7d86;
+      --shadow: 0 24px 65px rgba(154, 83, 108, .14);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: Georgia, 'Times New Roman', serif;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(255,255,255,.95) 0 2px, transparent 3px),
+        radial-gradient(circle at 88% 30%, rgba(255,255,255,.8) 0 2px, transparent 3px),
+        linear-gradient(145deg, #fff7f4 0%, #ffedf1 48%, #fce4e9 100%);
+      background-size: 34px 34px, 42px 42px, auto;
+      overflow-x: hidden;
+    }
+    .page { position: relative; isolation: isolate; min-height: 100vh; padding: 30px 18px 55px; }
+    .glow { position: fixed; z-index: -1; width: 360px; height: 360px; border-radius: 50%; filter: blur(70px); opacity: .38; pointer-events: none; }
+    .glow.one { background: #f4b7c8; top: -150px; left: -130px; }
+    .glow.two { background: #ffe0c9; right: -180px; bottom: -130px; }
+    .topline { text-align: center; color: var(--rose-dark); font: 600 11px/1.3 Arial, sans-serif; letter-spacing: .25em; text-transform: uppercase; }
+    .topline span { display: inline-block; padding: 10px 16px; border: 1px solid rgba(217,120,145,.25); background: rgba(255,255,255,.48); border-radius: 99px; backdrop-filter: blur(8px); }
+    main { width: min(100%, 760px); margin: 0 auto; text-align: center; }
+    .intro { padding: 42px 0 8px; animation: rise .9s ease both; }
+    .eyebrow { margin: 0 0 12px; color: var(--rose); font: 600 12px Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { margin: 0; color: #794b5b; font-size: clamp(38px, 8vw, 66px); line-height: .98; font-weight: 500; letter-spacing: -.045em; }
+    h1 em { color: var(--rose); font-weight: 400; }
+    .subtitle { max-width: 440px; margin: 20px auto 0; color: var(--muted); font-size: 17px; line-height: 1.65; }
+    .tiny-heart { display: inline-block; color: var(--rose); font-size: 19px; margin: 0 5px; animation: pulse 1.8s ease-in-out infinite; }
+
+    .photo-stage { width: min(100%, 540px); height: 390px; margin: 30px auto 0; position: relative; }
+    .photo-shadow { position: absolute; width: 76%; height: 70%; left: 12%; top: 17%; border-radius: 50%; background: rgba(204,117,143,.16); filter: blur(35px); }
+    .photo { position: absolute; width: min(62%, 285px); height: 320px; padding: 12px 12px 42px; background: #fffdfb; border: 1px solid rgba(147,91,109,.09); box-shadow: 0 19px 42px rgba(104,60,76,.2); border-radius: 4px; transition: transform .35s ease, box-shadow .35s ease; }
+    .photo::after { content: ''; position: absolute; inset: 0; border: 1px solid rgba(255,255,255,.8); pointer-events: none; }
+    .photo.left { left: 8%; top: 30px; transform: rotate(-10deg); z-index: 1; }
+    .photo.right { right: 8%; top: 14px; transform: rotate(9deg); z-index: 2; }
+    .photo.left:hover { transform: rotate(-7deg) translateY(-7px); }
+    .photo.right:hover { transform: rotate(6deg) translateY(-7px); }
+    .photo-inner { width: 100%; height: 100%; display: grid; place-items: center; overflow: hidden; position: relative; background: linear-gradient(145deg, #f9dfe5, #f6cbd6 55%, #fbece7); }
+    .photo.right .photo-inner { background: linear-gradient(145deg, #f9e9df, #f5d6d0 55%, #f6dce7); }
+    .photo-img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center; }
+    .photo-inner.has-image::before, .photo-inner.has-image::after { display: none; }
+    .photo-inner::before, .photo-inner::after { content: ''; position: absolute; border: 1px solid rgba(255,255,255,.58); border-radius: 50%; width: 190px; height: 190px; }
+    .photo-inner::after { width: 245px; height: 245px; }
+    .photo-placeholder { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; color: #a96c7f; }
+    .photo-placeholder svg { width: 34px; height: 34px; opacity: .8; }
+    .photo-placeholder small { font: 600 10px Arial, sans-serif; letter-spacing: .17em; text-transform: uppercase; }
+    .photo-caption { position: absolute; bottom: 13px; left: 0; right: 0; color: #99727d; font: italic 14px Georgia, serif; }
+
+    .note { width: min(100%, 680px); margin: 4px auto 22px; padding: 34px clamp(22px, 6vw, 48px) 32px; position: relative; background: rgba(255,253,250,.78); border: 1px solid rgba(217,120,145,.22); border-radius: 22px; box-shadow: var(--shadow); backdrop-filter: blur(12px); animation: rise 1s .12s ease both; }
+    .note::before { content: '♡'; position: absolute; top: -17px; left: 50%; transform: translateX(-50%); width: 38px; height: 38px; display: grid; place-items: center; color: white; background: var(--rose); border-radius: 50%; font-size: 21px; box-shadow: 0 6px 18px rgba(169,79,107,.22); }
+    .note-label { margin: 0 0 13px; color: var(--rose); font: 600 10px Arial, sans-serif; letter-spacing: .22em; text-transform: uppercase; }
+    h2 { margin: 0 0 16px; font-size: 29px; font-weight: 400; color: #805366; }
+    .message { margin: 0 auto; max-width: 560px; color: #8b6c76; font-size: 16px; line-height: 1.9; text-align: left; }
+    .message p { margin: 0 0 15px; }
+    .letter-meta { margin: 0 0 18px; color: #a77b88; font: 12px/1.7 Arial, sans-serif; text-align: left; }
+    .letter-sign { margin-top: 22px !important; text-align: right; font-style: italic; color: #a45d74; }
+    .note.second { margin-top: 28px; }
+    .note.second::before { content: '♥'; }
+    .message .placeholder { color: #b28d98; font-style: italic; }
+    .heart-button { margin: 25px auto 0; padding: 13px 22px; display: inline-flex; align-items: center; gap: 9px; border: 1px solid rgba(188,91,119,.24); border-radius: 99px; color: #98556c; background: #fff2f4; font: 600 12px Arial, sans-serif; letter-spacing: .04em; cursor: pointer; transition: transform .2s ease, background .2s ease, box-shadow .2s ease; }
+    .heart-button:hover { transform: translateY(-2px); background: #ffe8ee; box-shadow: 0 8px 20px rgba(169,79,107,.12); }
+    .heart-button:active { transform: scale(.97); }
+    .heart-button span { font-size: 16px; }
+    .footer { padding-top: 31px; color: #b18a96; font: 11px Arial, sans-serif; letter-spacing: .09em; }
+    .footer .sparkle { color: var(--rose); font-size: 14px; padding: 0 6px; }
+    .floating-heart { position: fixed; z-index: 5; bottom: -30px; color: #d97891; pointer-events: none; animation: floatUp 2.3s ease-out forwards; text-shadow: 0 3px 8px rgba(169,79,107,.15); }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+    @keyframes floatUp { 0% { opacity: 0; transform: translateY(0) rotate(0deg) scale(.7); } 12% { opacity: .9; } 100% { opacity: 0; transform: translateY(-105vh) rotate(25deg) scale(1.25); } }
+    @media (max-width: 520px) {
+      .page { padding: 22px 15px 38px; }
+      .intro { padding-top: 36px; }
+      .subtitle { font-size: 15px; padding: 0 12px; }
+      .photo-stage { height: 315px; margin-top: 23px; }
+      .photo { height: 260px; width: 64%; padding: 9px 9px 35px; }
+      .photo.left { left: 4%; top: 30px; }
+      .photo.right { right: 4%; top: 12px; }
+      .photo-caption { bottom: 10px; font-size: 12px; }
+      .note { margin-top: 0; padding-top: 31px; }
+      h2 { font-size: 25px; }
+      .message { font-size: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="glow one"></div><div class="glow two"></div>
+  <div class="page">
+    <div class="topline"><span>um cantinho só nosso ♡</span></div>
+    <main>
+      <header class="intro">
+        <p class="eyebrow">feito com carinho</p>
+        <h1>Para você,<br><em>meu amor.</em></h1>
+        <p class="subtitle">Um pedacinho do meu coração, em forma de página.<span class="tiny-heart">♡</span></p>
+      </header>
+
+      <section class="photo-stage" aria-label="Duas fotografias especiais">
+        <div class="photo-shadow"></div>
+        <div class="photo left">
+          <div class="photo-inner has-image">
+            <img class="photo-img" src="images/caua.jpg" alt="Foto de Cauã quando criança" />
+          </div>
+          <div class="photo-caption">Cauã ♡</div>
+        </div>
+        <div class="photo right">
+          <div class="photo-inner has-image">
+            <img class="photo-img" src="images/eduarda.jpg" alt="Foto de Eduarda quando criança" />
+          </div>
+          <div class="photo-caption">Eduarda ♡</div>
+        </div>
+      </section>
+
+      <section class="note">
+        <p class="note-label">uma cartinha pra você</p>
+        <h2>O quanto você é especial. ♡</h2>
+        <div class="letter-meta">De: Cauã<br>Para: Eduarda<br>Juiz de Fora, 11 de dezembro de 2026.</div>
+        <div class="message">
+          <p>Eduarda, eu me apaixonei por você, mas não foi pela sua aparência, pelo seu corpo ou por qualquer coisa superficial. Eu me apaixonei por quem você é, pelo seu jeitinho, sua personalidade, suas manias e até pelas pequenas coisas que você faz sem perceber. Acho que fui gostando de cada detalhe seu sem nem me dar conta.</p>
+          <p>Eu me odeio cada dia mais por não conseguir demonstrar o tanto que te amo, mas acabei fazendo tanta merda e te deixando insegura que às vezes sinto que nada do que eu faça vai conseguir mostrar o tamanho do meu amor por você.</p>
+          <p>Mas, deixando um pouquinho meus erros de lado, eu queria falar sobre você e sobre o quanto eu gosto de ter você na minha vida.</p>
+          <p>Eu gosto de conversar com você, de saber como foi seu dia, ouvir suas histórias e até ficar falando besteira por horas. Gosto de quando você me faz rir sem nem tentar e de como uma simples mensagem sua consegue melhorar meu dia. São coisas pequenas, eu sei, mas acho que são justamente essas coisinhas que fazem você ser tão especial pra mim.</p>
+          <p>Às vezes fico imaginando nós dois fazendo um monte de coisinhas juntos. Saindo sem saber direito pra onde ir, dando risada de qualquer besteira, assistindo alguma coisa abraçadinhos, conversando até perder a noção do tempo e criando aquelas lembranças que a gente gosta de recordar depois. Não preciso de grandes momentos pra ser feliz ao seu lado, pq acho que até um dia completamente normal seria especial se eu pudesse dividir ele com você.</p>
+          <p>E eu queria muito que você pudesse se enxergar do jeito que eu te enxergo. Queria que percebesse o quanto é linda, não só por fora, mas por tudo que carrega dentro de si. Seu jeito, sua personalidade, seu coração e até aquelas coisinhas que você talvez não goste tanto em você mesma. Eu gosto de você por inteiro, Duda.</p>
+          <p>Se eu fosse escrever uma poesia sobre você, provavelmente passaria horas tentando encontrar palavras bonitas e, no final, ainda acharia que nenhuma seria suficiente. Pq como é que a gente coloca em palavras alguém que significa tanto?</p>
+          <p>Você acabou se tornando aquela pessoa pra quem eu quero contar como foi meu dia, compartilhar minhas conquistas, falar das minhas preocupações e mandar mensagem simplesmente pq lembrei de você. E acho que uma das coisas mais bonitas de gostar de alguém é isso, ter uma pessoa que aparece nos nossos pensamentos até quando não existe motivo nenhum.</p>
+          <p>Eu quero conhecer cada vez mais de você, saber dos seus sonhos, das suas vontades, do que te deixa feliz e até das coisas mais bobas que passam pela sua cabeça. Quero estar presente, te apoiar, comemorar suas conquistas e fazer parte de muitos momentos da sua vida.</p>
+          <p>Não sei explicar direito, mas tem alguma coisa em você que me faz querer ficar. E não tô falando só dos dias bons, das conversas legais ou dos momentos em que tudo tá perfeito. Eu gosto de você e quero conhecer todas as suas versões, até aquelas que você acha mais difíceis de entender.</p>
+          <p>Espero que a gente ainda tenha muitas histórias pra contar, muitas risadas pra dar e muitos momentos pra guardar. Quero olhar pra trás algum dia e pensar em quanta coisa bonita a gente viveu junto.</p>
+          <p>E, Duda, se eu pudesse escolher uma coisa pra te dar, seria a oportunidade de se enxergar pelos meus olhos, nem que fosse por alguns segundos. Talvez assim você entendesse só um pouquinho do quanto é especial pra mim e do quanto eu admiro cada detalhe seu.</p>
+          <p>Eu te amo, Eduarda. E, de todas as coisas bonitas que poderiam acontecer na minha vida, conhecer você foi uma das minhas favoritas.</p>
+          <p>No primeiro dia que eu te conhecer pessoalmente, eu te darei flores. ♡</p>
+        </div>
+      </section>
+
+      <section class="note second">
+        <p class="note-label">mais uma coisa que eu quero que você saiba</p>
+        <h2>Nos dias fáceis e nos difíceis. ♡</h2>
+        <div class="message">
+          <p>Duda, eu sei que um relacionamento não é feito só de momentos bonitos. Às vezes vão existir desentendimentos, inseguranças, ciúmes, palavras ditas na hora errada e situações que vão machucar a gente. Nós dois temos nossos sentimentos, nossas dificuldades e nossas maneiras de enxergar as coisas. Nem sempre vamos pensar igual, e tudo bem: o importante é não deixar que uma dificuldade vire um motivo pra esquecer o quanto a gente se ama.</p>
+          <p>Eu sei que já errei com você e que algumas atitudes minhas podem ter abalado sua confiança. Não quero fingir que isso não aconteceu, nem esperar que você simplesmente esqueça. Quero aprender com meus erros e mostrar, com atitudes e com o tempo, que posso cuidar melhor do que a gente tem. Sei que confiança não se pede, se constrói.</p>
+          <p>Também não quero que você sinta que precisa guardar tudo pra si por medo de conversar comigo. Quero que a gente consiga falar sobre o que incomoda, ouvir um ao outro de verdade e tentar entender antes de julgar. Se alguma coisa te machucar, quero que você possa me contar. E quando eu também estiver magoado ou confuso, quero aprender a conversar sem transformar isso numa briga.</p>
+          <p>Não tô prometendo que nunca vamos discutir ou que tudo vai ser perfeito, porque isso não seria real. Tô dizendo que, quando as coisas ficarem difíceis, quero que a gente se lembre de que estamos do mesmo lado. Não é eu contra você, nem você contra mim. É nós dois tentando resolver juntos aquilo que está fazendo mal pra nós.</p>
+          <p>Quero ter paciência com seus dias difíceis e espero que você também tenha com os meus. Quero que a gente respeite o tempo um do outro, reconheça quando errar, saiba pedir desculpas e, principalmente, faça mudanças de verdade. Amor também é cuidado, respeito, diálogo e escolha diária.</p>
+          <p>Eu não quero desistir da gente só porque nem todos os dias serão fáceis. Quero construir algo em que os dois se sintam amados, seguros e livres pra serem quem são. Sei que isso depende de nós dois, e não quero colocar todo esse peso em você. Quero fazer a minha parte e caminhar ao seu lado, sem exigir perfeição.</p>
+          <p>Quando aparecer uma fase complicada, espero que a gente consiga respirar, conversar e lembrar de tudo aquilo que fez a gente escolher um ao outro. Vamos ter muito pra aprender, ajustar e amadurecer, mas eu quero que essas experiências nos aproximem, e não que nos afastem.</p>
+          <p>Eu te escolho também nos dias comuns, nos dias confusos e nos dias em que precisamos ter uma conversa difícil. Quero que a gente passe por essas coisas juntos, com carinho, sinceridade e vontade de fazer dar certo. Um passo de cada vez, sempre cuidando um do outro.</p>
+          <p class="letter-sign">Com todo meu amor,<br>Cauã. ♡</p>
+        </div>
+      </section>
+
+      <footer class="footer"><span class="sparkle">✧</span> feito especialmente para você <span class="sparkle">✧</span></footer>
+    </main>
+  </div>
+  <script>
+    const button = document.getElementById('loveButton');
+    if (button) button.addEventListener('click', () => {
+      const symbols = ['♡', '♥', '✧'];
+      for (let i = 0; i < 14; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'floating-heart';
+        heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        heart.style.left = `${8 + Math.random() * 84}%`;
+        heart.style.fontSize = `${14 + Math.random() * 17}px`;
+        heart.style.animationDelay = `${Math.random() * .55}s`;
+        document.body.appendChild(heart);
+        heart.addEventListener('animationend', () => heart.remove(), { once: true });
+      }
+    });
+  </script>
+</body>
+</html>
